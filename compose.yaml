@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  # --- MongoDB container only ---
+  mongo:
+    image: mongo:6
+    container_name: mongo_container
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  # # --- Express backend (disabled for now) ---
+  # server:
+  #   build:
+  #     context: ./server
+  #     dockerfile: Dockerfile
+  #   container_name: express_server
+  #   restart: always
+  #   ports:
+  #     - "4000:4000"
+  #   env_file:
+  #     - ./server/.env
+  #   depends_on:
+  #     - mongo
+  #   volumes:
+  #     - ./server:/app
+  #   command: npm run dev
+
+  # # --- React frontend (disabled for now) ---
+  # client:
+  #   build:
+  #     context: ./client
+  #     dockerfile: Dockerfile
+  #   container_name: react_client
+  #   restart: always
+  #   ports:
+  #     - "5173:5173"
+  #   depends_on:
+  #     - server
+
+volumes:
+  mongo_data:
